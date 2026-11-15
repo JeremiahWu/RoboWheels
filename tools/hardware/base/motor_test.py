@@ -2,8 +2,8 @@
 """AT8236 motor test for RDK X5 (replaces the Orange Pi 3 LTS version).
 
 Wiring (BOARD numbering, RDK X5 40PIN):
-    channel A:  AIN1=27, AIN2=29
-    channel B:  BIN1=31, BIN2=33
+    channel A:  AIN1=29, AIN2=31
+    channel B:  BIN1=32, BIN2=33
     forward  = IN2 PWM, IN1 LOW
     backward = IN1 PWM, IN2 LOW
 
@@ -26,12 +26,12 @@ import time
 
 import Hobot.GPIO as GPIO
 
-# channel A pins (AIN1=27, AIN2=29), channel B pins (BIN1=31, BIN2=33)
+# channel A pins (AIN1=29, AIN2=31), channel B pins (BIN1=32, BIN2=33)
 CH = {
-    'A': {'in1': 27, 'in2': 29},
-    'B': {'in1': 31, 'in2': 33},
+    'A': {'in1': 29, 'in2': 31},
+    'B': {'in1': 32, 'in2': 33},
 }
-ALL_PINS = (27, 29, 31, 33)
+ALL_PINS = (29, 31, 32, 33)
 PWM_FREQ_HZ = 200
 
 

@@ -16,8 +16,8 @@ motor_driver:
     # ---- channel <-> wheel mapping ----
     # Verified 2026-11-08: A=right, B=left; E1=B, E2=A.
     # A uses IN2 for vehicle forward; B uses IN1.
-    channel_a_wheel: right                   # AT8236 channel A (AIN1=27 AIN2=29)
-    channel_b_wheel: left                    # AT8236 channel B (BIN1=31 BIN2=33)
+    channel_a_wheel: right                   # AT8236 channel A (AIN1=29 AIN2=31)
+    channel_b_wheel: left                    # AT8236 channel B (BIN1=32 BIN2=33)
     encoder1_wheel: left                     # E1A=11 E1B=13
     encoder2_wheel: right                    # E2A=15 E2B=16
     # Vehicle forward uses IN2 on A and IN1 on B (verified by observation).
@@ -25,12 +25,12 @@ motor_driver:
     channel_b_forward_input: 1                 # left wheel forward verified
 
     # ---- pins (BOARD numbering, RDK X5 40PIN, verified 2026-09-10) ----
-    # motors: AIN1=27 AIN2=29 BIN1=31 BIN2=33 (all four also have hardware
+    # motors: AIN1=29 AIN2=31 BIN1=32 BIN2=33 (all four also have hardware
     # PWM functions selected in the current DT; use hardware backend)
     # encoders: E1A=11 E1B=13 E2A=15 E2B=16 (plain GPIO on gpiochip379)
-    motor_pin_ain1: 27
-    motor_pin_ain2: 29
-    motor_pin_bin1: 31
+    motor_pin_ain1: 29
+    motor_pin_ain2: 31
+    motor_pin_bin1: 32
     motor_pin_bin2: 33
     encoder_pin_e1a: 11
     encoder_pin_e1b: 13

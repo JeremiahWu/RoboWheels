@@ -5,11 +5,11 @@ Subscribes cmd_vel (Twist), drives the two AT8236 channels and reads the
 two quadrature encoders, publishes odometry + TF + wheel speeds.
 
 Hardware (RDK X5, BOARD numbering, verified 2026-09-10):
-    motors    AIN1=27  AIN2=29  BIN1=31  BIN2=33   (AT8236)
+    motors    AIN1=29  AIN2=31  BIN1=32  BIN2=33   (AT8236)
     encoders  E1A=11   E1B=13   E2A=15   E2B=16   (quadrature)
 
 Motor backend:
-    Default: hardware PWM via sysfs; stop disables both inputs at zero duty.
+    Default: hardware PWM via sysfs; idle inputs are GPIO outputs held low.
     GPIO software PWM is available only when the pin mux is configured for GPIO.
     Encoders default to queued GPIO v2 events; legacy sysfs polling is optional.
 
@@ -112,9 +112,9 @@ class MotorDriver(Node):
 
         # ---- pins (BOARD numbering) ----
         self.motor_pins = {
-            'ain1': int(p('motor_pin_ain1', 27).value),
-            'ain2': int(p('motor_pin_ain2', 29).value),
-            'bin1': int(p('motor_pin_bin1', 31).value),
+            'ain1': int(p('motor_pin_ain1', 29).value),
+            'ain2': int(p('motor_pin_ain2', 31).value),
+            'bin1': int(p('motor_pin_bin1', 32).value),
             'bin2': int(p('motor_pin_bin2', 33).value),
         }
         self.enc_pins = {
@@ -494,7 +494,7 @@ def main(args=None):
     finally:
         node.shutdown()
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':

@@ -1,0 +1,16 @@
+[Unit]
+Description=RoboWheels X5 motor input low preset
+DefaultDependencies=no
+Requires=sys-kernel-debug.mount
+After=sys-kernel-debug.mount
+RequiresMountsFor=/root/RoboWheels /usr/bin/python3
+Before=sysinit.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /root/RoboWheels/ros2_ws/src/robowheels/robowheels/base/hardware_pwm.py
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target

@@ -33,10 +33,10 @@ GPIO（`/sys/class/gpio/gpioN`）。全部可用 BOARD 引脚：3,5,7,8,10,11,12
 
 | 用途 | BOARD 脚 | sysfs gpio | 备注 |
 |---|---|---|---|
-| AIN1 | 27 | 355 | AT8236 A 通道 IN1，另有 PWM 功能 pwmchip4/pwm1 |
-| AIN2 | 29 | 399 | AT8236 A 通道 IN2，另有 PWM 功能 pwmchip0/pwm0 |
-| BIN1 | 31 | 400 | AT8236 B 通道 IN1，另有 PWM 功能 pwmchip0/pwm1 |
-| BIN2 | 33 | 357 | AT8236 B 通道 IN2，另有 PWM 功能 pwmchip6/pwm1 |
+| AIN1 | 29 | 399 | AT8236 A 通道 IN1，PWM0 通道 0 |
+| AIN2 | 31 | 400 | AT8236 A 通道 IN2，PWM0 通道 1 |
+| BIN1 | 32 | 356 | AT8236 B 通道 IN1，PWM3 通道 0 |
+| BIN2 | 33 | 357 | AT8236 B 通道 IN2，PWM3 通道 1 |
 | E1A | 11 | 380 | 编码器 1，纯 GPIO |
 | E1B | 13 | 379 | 编码器 1，纯 GPIO |
 | E2A | 15 | 388 | 编码器 2，纯 GPIO |
@@ -60,7 +60,7 @@ GPIO（`/sys/class/gpio/gpioN`）。全部可用 BOARD 引脚：3,5,7,8,10,11,12
 
 ## 电机/编码器（待实测确认）
 
-- 接线：AIN1=27 AIN2=29（A 通道），BIN1=31 BIN2=33（B 通道）；
+- 接线：AIN1=29 AIN2=31（A 通道），BIN1=32 BIN2=33（B 通道）；
   编码器 E1A=11 E1B=13，E2A=15 E2B=16
 - AT8236 真值表沿用 OPi 实测：前进 = IN2 PWM + IN1 LOW，后退相反
 - **哪个通道驱动哪个轮、哪个编码器属于哪个轮：X5 接线未验证**

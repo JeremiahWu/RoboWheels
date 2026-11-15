@@ -197,7 +197,7 @@ docker run -it --rm --privileged --network host \
 
 | 功能 | 40PIN BOARD 脚号 / 接口 |
 |---|---|
-| 电机 AIN1 / AIN2 / BIN1 / BIN2 | 27 / 29 / 31 / 33 |
+| 电机 AIN1 / AIN2 / BIN1 / BIN2 | 29 / 31 / 32 / 33 |
 | 编码器 E1A / E1B / E2A / E2B | 11 / 13 / 15 / 16 |
 | 舵机 UART1 TX / RX | 8 / 10，`/dev/ttyS1` |
 | GS130WI 同步线 LPWM | 37 |

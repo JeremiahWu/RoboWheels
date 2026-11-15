@@ -28,8 +28,8 @@ import time
 import Hobot.GPIO as GPIO
 
 ENC = {'E1A': 11, 'E1B': 13, 'E2A': 15, 'E2B': 16}
-CH = {'A': {'in1': 27, 'in2': 29}, 'B': {'in1': 31, 'in2': 33}}
-ALL_PINS = tuple(ENC.values()) + (27, 29, 31, 33)
+CH = {'A': {'in1': 29, 'in2': 31}, 'B': {'in1': 32, 'in2': 33}}
+ALL_PINS = tuple(ENC.values()) + (29, 31, 32, 33)
 PWM_FREQ_HZ = 200
 POLL_S = 0.001  # 1 kHz floor; the real loop spins much faster
 
@@ -105,9 +105,9 @@ def count(turns, in_fds):
 
 
 def _setup_motors():
-    for p in (27, 29, 31, 33):
+    for p in (29, 31, 32, 33):
         GPIO.setup(p, GPIO.OUT, initial=GPIO.LOW)
-    return {p: _open(p, True) for p in (27, 29, 31, 33)}
+    return {p: _open(p, True) for p in (29, 31, 32, 33)}
 
 
 def spin(channel, duty, seconds, in_fds):

@@ -1,0 +1,8 @@
+# Append to /boot/config.txt on the RoboWheels RDK X5.
+# Keep the existing camera/IMU overlay.
+dtoverlay=robowheels-motor-idle
+# Physical BOARD pins. On X5 these four GPIO functions use mux ALT1.
+gpio=29=f1,op,dl,pd
+gpio=31=f1,op,dl,pd
+gpio=32=f1,op,dl,pd
+gpio=33=f1,op,dl,pd

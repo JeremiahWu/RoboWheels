@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Short, wheels-off-ground X5 motor/encoder test. Explicit --run-motors required.
 Hardware PWM is the default; duty is limited to 20%.
-Leaves BOARD 27/29/31/33 OUTPUT LOW; never calls GPIO.cleanup().
+Leaves BOARD 29/31/32/33 OUTPUT LOW; never calls GPIO.cleanup().
 """
 import argparse
 import json
@@ -26,7 +26,7 @@ def main():
         p.error('duty must be (0,20], seconds (0,2]')
     import Hobot.GPIO as G
     G.setwarnings(False); G.setmode(G.BOARD)
-    motors = (27, 29, 31, 33)
+    motors = (29, 31, 32, 33)
     enc = (11, 13, 15, 16)
     from pathlib import Path
     import sys
@@ -57,7 +57,7 @@ def main():
             G.setup(pin, G.IN)
             inputs[pin] = os.open(path(pin), os.O_RDONLY)
         print(json.dumps({'idle_levels': levels()}), flush=True)
-        for channel, pins in [('A',(27,29)),('B',(31,33))]:
+        for channel, pins in [('A',(29,31)),('B',(32,33))]:
             if channel not in a.channel: continue
             for direction, pin in [('fwd',pins[1]),('rev',pins[0])]:
                 if a.direction != 'both' and direction != a.direction: continue
