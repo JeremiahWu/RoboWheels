@@ -2,6 +2,7 @@
 """Local RViz dashboard backed by a real FollowJointTrajectory action client."""
 import json
 import math
+import os
 import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -195,7 +196,8 @@ def main():
                 elif self.path=='/api/cmd_vel':self.respond(node.drive(data))
                 else:self.respond({'error':'Not found'},404)
             except (ValueError,TypeError):self.respond({'error':'无效的 JSON 请求'},400)
-    server=ThreadingHTTPServer(('0.0.0.0',8081),Handler);server.daemon_threads=True
+    bind_address = os.environ.get('ROBOWHEELS_CONTROL_BIND', '0.0.0.0')
+    server=ThreadingHTTPServer((bind_address,8081),Handler);server.daemon_threads=True
     threading.Thread(target=server.serve_forever,daemon=True).start()
     node.get_logger().info('RViz control dashboard listening on port 8081')
     try:rclpy.spin(node)

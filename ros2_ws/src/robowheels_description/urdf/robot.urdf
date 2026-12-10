@@ -9,21 +9,21 @@
   <link name="base_link">
     <visual>
       <geometry>
-        <mesh filename="package://robowheels_description/meshes/base_link.stl" />
+        <mesh filename="package://robowheels_description/meshes/gs130/base_link.stl" />
       </geometry>
       <material name="base_link_material">
         <color rgba="0.65 0.7 0.75 1" />
       </material>
     </visual>
     <inertial>
-      <origin xyz="-0.0318259535 3.65871519e-05 0.0604680357" />
+      <origin xyz="0.0347857959 -3.65871519e-05 0.0614680357" />
       <mass value="1.8" />
-      <inertia ixx="0.00996234786066134" iyy="0.010731749977905014" izz="0.011715397882756337" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.010066747860406742" iyy="0.01120369108979134" izz="0.012082938994898665" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <collision name="base_link_collision">
-      <origin xyz="-0.0318259535 3.65871519e-05 0.0604680357" />
+      <origin xyz="0.0347857959 -3.65871519e-05 0.0614680357" />
       <geometry>
-        <box size="0.204 0.191014797 0.173" />
+        <box size="0.209919685 0.191014797 0.175" />
       </geometry>
     </collision>
   </link>
@@ -34,7 +34,7 @@
   <link name="mast_link">
     <visual>
       <geometry>
-        <mesh filename="package://robowheels_description/meshes/mast_link.stl" />
+        <mesh filename="package://robowheels_description/meshes/gs130/mast_link.stl" />
       </geometry>
       <material name="mast_link_material">
         <color rgba="0.65 0.7 0.75 1" />
@@ -43,19 +43,19 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.15" />
-      <inertia ixx="0.0008022936571966947" iyy="0.0007874616086122587" izz="2.7255265808507982e-05" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.002143951643043214" iyy="0.002125517834063221" izz="6.69674271058961e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <collision name="mast_link_collision">
       <origin xyz="0 0 0" />
       <geometry>
-        <box size="0.0222918974 0.041030386 0.25" />
+        <box size="0.0440606937 0.0584469798 0.4100001" />
       </geometry>
     </collision>
   </link>
   <joint name="mast_joint" type="fixed">
     <parent link="base_link" />
     <child link="mast_link" />
-    <origin xyz="-0.00625268749 0.00269514236 0.315288035" />
+    <origin xyz="0.00577471836 -0.00157622699 0.323968085" />
   </joint>
   <gazebo reference="mast_link">
     <mu1>0.8</mu1>
@@ -64,7 +64,7 @@
   <link name="arm_mount_link">
     <visual>
       <geometry>
-        <mesh filename="package://robowheels_description/meshes/arm_mount_link.stl" />
+        <mesh filename="package://robowheels_description/meshes/gs130/arm_mount_link.stl" />
       </geometry>
       <material name="arm_mount_link_material">
         <color rgba="0.65 0.7 0.75 1" />
@@ -73,88 +73,28 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.3" />
-      <inertia ixx="0.000551753377151742" iyy="0.0005517533771518032" izz="0.0006540599493033816" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.00030540411659676236" iyy="0.00010876126837959681" izz="0.0003135951048072816" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <collision name="arm_mount_link_collision">
       <origin xyz="0 0 0" />
       <geometry>
-        <box size="0.114373069 0.114373069 0.09481" />
+        <box size="0.0483636757 0.101018607 0.0448486968" />
       </geometry>
     </collision>
   </link>
   <joint name="arm_mount_joint" type="fixed">
     <parent link="base_link" />
     <child link="arm_mount_link" />
-    <origin xyz="-0.00637300074 0.0023598377 0.186523035" />
+    <origin xyz="0.00919010433 -0.00152186466 0.387162244" />
   </joint>
   <gazebo reference="arm_mount_link">
-    <mu1>0.8</mu1>
-    <mu2>0.8</mu2>
-  </gazebo>
-  <link name="right_arm_link">
-    <visual>
-      <geometry>
-        <mesh filename="package://robowheels_description/meshes/right_arm_link.stl" />
-      </geometry>
-      <material name="right_arm_link_material">
-        <color rgba="0.65 0.7 0.75 1" />
-      </material>
-    </visual>
-    <inertial>
-      <origin xyz="0 0 0" />
-      <mass value="0.6" />
-      <inertia ixx="0.005273131365345715" iyy="0.002288099321798799" izz="0.003488890433555441" ixy="0" ixz="0" iyz="0" />
-    </inertial>
-    <collision name="right_arm_link_collision">
-      <origin xyz="0 0 0" />
-      <geometry>
-        <box size="0.0709829832 0.254439039 0.201800403" />
-      </geometry>
-    </collision>
-  </link>
-  <joint name="right_arm_joint" type="fixed">
-    <parent link="base_link" />
-    <child link="right_arm_link" />
-    <origin xyz="0.0098113317 -0.139122875 0.312162959" />
-  </joint>
-  <gazebo reference="right_arm_link">
-    <mu1>0.8</mu1>
-    <mu2>0.8</mu2>
-  </gazebo>
-  <link name="left_arm_link">
-    <visual>
-      <geometry>
-        <mesh filename="package://robowheels_description/meshes/left_arm_link.stl" />
-      </geometry>
-      <material name="left_arm_link_material">
-        <color rgba="0.65 0.7 0.75 1" />
-      </material>
-    </visual>
-    <inertial>
-      <origin xyz="0 0 0" />
-      <mass value="0.6" />
-      <inertia ixx="0.005273131365348482" iyy="0.002288099321798492" izz="0.0034888904335580585" ixy="0" ixz="0" iyz="0" />
-    </inertial>
-    <collision name="left_arm_link_collision">
-      <origin xyz="0 0 0" />
-      <geometry>
-        <box size="0.0709829832 0.254439039 0.201800403" />
-      </geometry>
-    </collision>
-  </link>
-  <joint name="left_arm_joint" type="fixed">
-    <parent link="base_link" />
-    <child link="left_arm_link" />
-    <origin xyz="-0.0219609873 0.144534971 0.312162959" />
-  </joint>
-  <gazebo reference="left_arm_link">
     <mu1>0.8</mu1>
     <mu2>0.8</mu2>
   </gazebo>
   <link name="astra_link">
     <visual>
       <geometry>
-        <mesh filename="package://robowheels_description/meshes/astra_link.stl" />
+        <mesh filename="package://robowheels_description/meshes/gs130/astra_link.stl" />
       </geometry>
       <material name="astra_link_material">
         <color rgba="0.65 0.7 0.75 1" />
@@ -163,19 +103,19 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.3" />
-      <inertia ixx="0.0007600693162909078" iyy="0.0002396586653657222" izz="0.000873908195797151" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.0007436386225234312" iyy="0.00022149369683773312" izz="0.0008393125335016293" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <collision name="astra_link_collision">
       <origin xyz="0 0 0" />
       <geometry>
-        <box size="0.0840830001 0.166992146 0.0501636892" />
+        <box size="0.079645164 0.165012573 0.0501636892" />
       </geometry>
     </collision>
   </link>
   <joint name="astra_joint" type="fixed">
     <parent link="base_link" />
     <child link="astra_link" />
-    <origin xyz="0.00857200063 0.00332180294 0.46536978" />
+    <origin xyz="0.00480464534 -0.00148171426 0.55404978" />
   </joint>
   <gazebo reference="astra_link">
     <mu1>0.8</mu1>
@@ -184,16 +124,16 @@
   <link name="left_wheel_link">
     <visual>
       <geometry>
-        <mesh filename="package://robowheels_description/meshes/left_wheel_link.stl" />
+        <mesh filename="package://robowheels_description/meshes/gs130/left_wheel_link.stl" />
       </geometry>
       <material name="left_wheel_link_material">
         <color rgba="0.12 0.12 0.14 1" />
       </material>
     </visual>
     <inertial>
-      <origin xyz="-3.6370024e-10 -0.000586149315 1.99372303e-10" />
+      <origin xyz="-2.94306801e-10 -0.000586141681 2.00252259e-10" />
       <mass value="0.08" />
-      <inertia ixx="3.5456330816517186e-05" iyy="5.871981289641652e-05" izz="3.545633081652129e-05" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="3.5456330816581974e-05" iyy="5.871981289649088e-05" izz="3.545633081654425e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <collision name="left_wheel_link_collision">
       <origin rpy="1.5707963267948966 0 0" />
@@ -217,16 +157,16 @@
   <link name="right_wheel_link">
     <visual>
       <geometry>
-        <mesh filename="package://robowheels_description/meshes/right_wheel_link.stl" />
+        <mesh filename="package://robowheels_description/meshes/gs130/right_wheel_link.stl" />
       </geometry>
       <material name="right_wheel_link_material">
         <color rgba="0.12 0.12 0.14 1" />
       </material>
     </visual>
     <inertial>
-      <origin xyz="2.94291862e-10 0.000586141681 2.00216441e-10" />
+      <origin xyz="3.63762354e-10 0.000586149315 1.99378292e-10" />
       <mass value="0.08" />
-      <inertia ixx="3.545633081652782e-05" iyy="5.8719812896417204e-05" izz="3.545633081652472e-05" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="3.5456330816532785e-05" iyy="5.871981289646574e-05" izz="3.545633081654536e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <collision name="right_wheel_link_collision">
       <origin rpy="1.5707963267948966 0 0" />
@@ -250,7 +190,7 @@
   <link name="caster_link">
     <visual>
       <geometry>
-        <mesh filename="package://robowheels_description/meshes/caster_link.stl" />
+        <mesh filename="package://robowheels_description/meshes/gs130/caster_link.stl" />
       </geometry>
       <material name="caster_link_material">
         <color rgba="0.65 0.7 0.75 1" />
@@ -259,7 +199,7 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.03" />
-      <inertia ixx="1.9850315052214744e-06" iyy="3.125050003812256e-06" izz="1.985031508830174e-06" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="1.985038004396444e-06" iyy="3.1250500038163373e-06" izz="1.985038008004254e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <collision name="caster_link_collision">
       <origin xyz="0 0 0.00183196408" />
@@ -271,17 +211,273 @@
   <joint name="caster_joint" type="fixed">
     <parent link="base_link" />
     <child link="caster_link" />
-    <origin xyz="-0.0896517601 0.00013640945 -0.0225319641" />
+    <origin xyz="0.0896517601 -0.000136359457 -0.0225319641" />
   </joint>
   <gazebo reference="caster_link">
     <mu1>0.01</mu1>
     <mu2>0.01</mu2>
   </gazebo>
+  <link name="left_shoulder_pitch_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robowheels_description/meshes/gs130/left_shoulder_pitch_link.stl" />
+      </geometry>
+      <material name="left_shoulder_pitch_link_material">
+        <color rgba="0.65 0.7 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.000659342055 0.0227863491 -5.00000085e-08" />
+      <mass value="0.15" />
+      <inertia ixx="3.9872358381907735e-05" iyy="2.173196390618613e-05" izz="4.7938595387869284e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="left_shoulder_pitch_link_collision">
+      <origin xyz="-0.000659342055 0.0227863491 -5.00000085e-08" />
+      <geometry>
+        <box size="0.0345243108 0.0514116679 0.0233801" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_shoulder_pitch_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="left_shoulder_pitch_link" />
+    <origin xyz="0.0204875524 0.0478262031 0.399586592" />
+    <axis xyz="0.00410256051 -0.999991584 -1.13884596e-15" />
+    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+  </joint>
+  <gazebo reference="left_shoulder_pitch_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
+  <link name="left_shoulder_roll_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robowheels_description/meshes/gs130/left_shoulder_roll_link.stl" />
+      </geometry>
+      <material name="left_shoulder_roll_link_material">
+        <color rgba="0.65 0.7 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0151227205 0.0550462749 -0.0552780726" />
+      <mass value="0.25" />
+      <inertia ixx="0.0007961969348955671" iyy="0.0004365566433212426" izz="0.0004356020761334276" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="left_shoulder_roll_link_collision">
+      <origin xyz="-0.0151227205 0.0550462749 -0.0552780726" />
+      <geometry>
+        <box size="0.042697574 0.138151427 0.138317157" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_shoulder_roll_joint" type="revolute">
+    <parent link="left_shoulder_pitch_link" />
+    <child link="left_shoulder_roll_link" />
+    <origin xyz="0.0154513566 0.0389026698 -0.000215" />
+    <axis xyz="-0.999991584 -0.00410256051 -5.13825094e-15" />
+    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+  </joint>
+  <gazebo reference="left_shoulder_roll_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
+  <link name="left_elbow_pitch_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robowheels_description/meshes/gs130/left_elbow_pitch_link.stl" />
+      </geometry>
+      <material name="left_elbow_pitch_link_material">
+        <color rgba="0.65 0.7 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0174386297 0.0200351098 0.010695" />
+      <mass value="0.18" />
+      <inertia ixx="9.777603170215237e-05" iyy="6.119294391869029e-05" izz="9.382217562083482e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="left_elbow_pitch_link_collision">
+      <origin xyz="-0.0174386297 0.0200351098 0.010695" />
+      <geometry>
+        <box size="0.0436803113 0.0659305856 0.0466" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_elbow_pitch_joint" type="revolute">
+    <parent link="left_shoulder_roll_link" />
+    <child link="left_elbow_pitch_link" />
+    <origin xyz="8.18715425e-05 0.109231575 -0.109534376" />
+    <axis xyz="-0.999991584 -0.00410256051 -2.43902121e-15" />
+    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+  </joint>
+  <gazebo reference="left_elbow_pitch_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
+  <link name="left_wrist_roll_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robowheels_description/meshes/gs130/left_wrist_roll_link.stl" />
+      </geometry>
+      <material name="left_wrist_roll_link_material">
+        <color rgba="0.65 0.7 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-3.58544194e-06 -0.000114764659 -1.66533454e-15" />
+      <mass value="0.02" />
+      <inertia ixx="7.191097030644274e-07" iyy="1.334293397333975e-06" izz="7.200697670646667e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="left_wrist_roll_link_collision">
+      <origin xyz="-3.58544194e-06 -0.000114764659 -1.66533454e-15" />
+      <geometry>
+        <box size="0.0200143958 0.00560944042 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_wrist_roll_joint" type="revolute">
+    <parent link="left_elbow_pitch_link" />
+    <child link="left_wrist_roll_link" />
+    <origin xyz="-0.0176273917 0.0518391666 -0.00188350492" />
+    <axis xyz="0.00410256051 -0.999991584 6.55725474e-16" />
+    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+  </joint>
+  <gazebo reference="left_wrist_roll_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
+  <link name="right_shoulder_pitch_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robowheels_description/meshes/gs130/right_shoulder_pitch_link.stl" />
+      </geometry>
+      <material name="right_shoulder_pitch_link_material">
+        <color rgba="0.65 0.7 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.000659342056 -0.0227863541 -4.99999798e-08" />
+      <mass value="0.15" />
+      <inertia ixx="3.987237136156352e-05" iyy="2.173196390619418e-05" izz="4.7938608367524876e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="right_shoulder_pitch_link_collision">
+      <origin xyz="0.000659342056 -0.0227863541 -4.99999798e-08" />
+      <geometry>
+        <box size="0.0345243108 0.051411678 0.0233801" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_shoulder_pitch_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="right_shoulder_pitch_link" />
+    <origin xyz="0.0208924627 -0.0508699324 0.399586592" />
+    <axis xyz="-0.00410256051 0.999991584 -7.6371201e-16" />
+    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+  </joint>
+  <gazebo reference="right_shoulder_pitch_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
+  <link name="right_shoulder_roll_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robowheels_description/meshes/gs130/right_shoulder_roll_link.stl" />
+      </geometry>
+      <material name="right_shoulder_roll_link_material">
+        <color rgba="0.65 0.7 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0151227205 -0.0550462749 -0.0552780726" />
+      <mass value="0.25" />
+      <inertia ixx="0.0007961969348943458" iyy="0.00043655664332127396" izz="0.00043560207613219673" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="right_shoulder_roll_link_collision">
+      <origin xyz="0.0151227205 -0.0550462749 -0.0552780726" />
+      <geometry>
+        <box size="0.042697574 0.138151427 0.138317157" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_shoulder_roll_joint" type="revolute">
+    <parent link="right_shoulder_pitch_link" />
+    <child link="right_shoulder_roll_link" />
+    <origin xyz="-0.0154513566 -0.0389026698 -0.000215" />
+    <axis xyz="0.999991584 0.00410256051 -6.12010442e-15" />
+    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+  </joint>
+  <gazebo reference="right_shoulder_roll_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
+  <link name="right_elbow_pitch_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robowheels_description/meshes/gs130/right_elbow_pitch_link.stl" />
+      </geometry>
+      <material name="right_elbow_pitch_link_material">
+        <color rgba="0.65 0.7 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0174386297 -0.0200351098 0.010695" />
+      <mass value="0.18" />
+      <inertia ixx="9.777603170195169e-05" iyy="6.119294391874883e-05" izz="9.382217562067871e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="right_elbow_pitch_link_collision">
+      <origin xyz="0.0174386297 -0.0200351098 0.010695" />
+      <geometry>
+        <box size="0.0436803113 0.0659305856 0.0466" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_elbow_pitch_joint" type="revolute">
+    <parent link="right_shoulder_roll_link" />
+    <child link="right_elbow_pitch_link" />
+    <origin xyz="-8.18715425e-05 -0.109231575 -0.109534376" />
+    <axis xyz="0.999991584 0.00410256051 -3.39311912e-15" />
+    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+  </joint>
+  <gazebo reference="right_elbow_pitch_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
+  <link name="right_wrist_roll_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robowheels_description/meshes/gs130/right_wrist_roll_link.stl" />
+      </geometry>
+      <material name="right_wrist_roll_link_material">
+        <color rgba="0.65 0.7 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="3.58544203e-06 0.000114764659 -1.90403249e-14" />
+      <mass value="0.02" />
+      <inertia ixx="7.191097030641617e-07" iyy="1.334293397333975e-06" izz="7.200697670644011e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="right_wrist_roll_link_collision">
+      <origin xyz="3.58544203e-06 0.000114764659 -1.90403249e-14" />
+      <geometry>
+        <box size="0.0200143958 0.00560944042 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_wrist_roll_joint" type="revolute">
+    <parent link="right_elbow_pitch_link" />
+    <child link="right_wrist_roll_link" />
+    <origin xyz="0.0176273917 -0.0518391666 -0.00188350492" />
+    <axis xyz="-0.00410256051 0.999991584 1.06143393e-15" />
+    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+  </joint>
+  <gazebo reference="right_wrist_roll_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
   <gazebo>
     <plugin filename="libignition-gazebo-diff-drive-system.so" name="ignition::gazebo::systems::DiffDrive">
       <left_joint>left_wheel_joint</left_joint>
       <right_joint>right_wheel_joint</right_joint>
-      <wheel_separation>0.15631239107433037</wheel_separation>
+      <wheel_separation>0.15631239107433084</wheel_separation>
       <wheel_radius>0.0332</wheel_radius>
       <topic>/sim/cmd_vel</topic>
       <odom_topic>/odom</odom_topic>
@@ -298,15 +494,69 @@
       <topic>/joint_states</topic>
       <joint_name>left_wheel_joint</joint_name>
       <joint_name>right_wheel_joint</joint_name>
+      <joint_name>left_shoulder_pitch_joint</joint_name>
+      <joint_name>left_shoulder_roll_joint</joint_name>
+      <joint_name>left_elbow_pitch_joint</joint_name>
+      <joint_name>left_wrist_roll_joint</joint_name>
+      <joint_name>right_shoulder_pitch_joint</joint_name>
+      <joint_name>right_shoulder_roll_joint</joint_name>
+      <joint_name>right_elbow_pitch_joint</joint_name>
+      <joint_name>right_wrist_roll_joint</joint_name>
     </plugin>
-  </gazebo>
-  <gazebo>
+    <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>left_shoulder_pitch_joint</joint_name>
+      <topic>/sim/arms/left_shoulder_pitch</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>left_shoulder_roll_joint</joint_name>
+      <topic>/sim/arms/left_shoulder_roll</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>left_elbow_pitch_joint</joint_name>
+      <topic>/sim/arms/left_elbow_pitch</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>left_wrist_roll_joint</joint_name>
+      <topic>/sim/arms/left_wrist_roll</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>right_shoulder_pitch_joint</joint_name>
+      <topic>/sim/arms/right_shoulder_pitch</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>right_shoulder_roll_joint</joint_name>
+      <topic>/sim/arms/right_shoulder_roll</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>right_elbow_pitch_joint</joint_name>
+      <topic>/sim/arms/right_elbow_pitch</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>right_wrist_roll_joint</joint_name>
+      <topic>/sim/arms/right_wrist_roll</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
     <plugin filename="libignition-gazebo-pose-publisher-system.so" name="ignition::gazebo::systems::PosePublisher">
       <publish_model_pose>true</publish_model_pose>
+      <publish_nested_model_pose>true</publish_nested_model_pose>
       <publish_link_pose>false</publish_link_pose>
       <use_pose_vector_msg>true</use_pose_vector_msg>
       <update_frequency>30</update_frequency>
-      <publish_nested_model_pose>true</publish_nested_model_pose>
     </plugin>
   </gazebo>
 </robot>

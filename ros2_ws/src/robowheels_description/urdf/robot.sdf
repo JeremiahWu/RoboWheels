@@ -1,29 +1,28 @@
-<?xml version='1.0' encoding='utf-8'?>
-<sdf version="1.9">
-  <model name="robowheels">
-    <link name="base_footprint">
+<sdf version='1.9'>
+  <model name='robowheels'>
+    <link name='base_footprint'>
       <inertial>
-        <pose>-0.01786885333849206 0.001435441879079369 0.2251637846261905 0 0 0</pose>
-        <mass>3.7799999999999998</mass>
+        <pose>0.02727465816976745 -0.0004680059618720931 0.2041012888709303 0 0 0</pose>
+        <mass>2.5800000000000001</mass>
         <inertia>
-          <ixx>0.121327478935251</ixx>
-          <ixy>0.0026274709799714458</ixy>
-          <ixz>-0.0078314570425474274</ixz>
-          <iyy>0.092691720102476158</iyy>
-          <iyz>-0.00069924493382175355</iyz>
-          <izz>0.045640601307076777</izz>
+          <ixx>0.097527417111883299</ixx>
+          <ixy>-2.2578401076393949e-05</ixy>
+          <ixz>0.0060912563533211828</ixz>
+          <iyy>0.098464315669263724</iyy>
+          <iyz>0.00029724292318313841</iyz>
+          <izz>0.01384316401620328</izz>
         </inertia>
       </inertial>
-      <collision name="base_footprint_fixed_joint_lump__base_link_collision_collision">
-        <pose>-0.0318259535 3.65871519e-05 0.0936680357 0 0 0</pose>
+      <collision name='base_footprint_fixed_joint_lump__base_link_collision_collision'>
+        <pose>0.0347857959 -3.65871519e-05 0.0946680357 0 0 0</pose>
         <geometry>
           <box>
-            <size>0.204 0.191015 0.173</size>
+            <size>0.20992 0.191015 0.175</size>
           </box>
         </geometry>
         <surface>
           <contact>
-            <ode />
+            <ode/>
           </contact>
           <friction>
             <ode>
@@ -33,16 +32,16 @@
           </friction>
         </surface>
       </collision>
-      <collision name="base_footprint_fixed_joint_lump__arm_mount_link_collision_collision_1">
-        <pose>-0.00637300074 0.0023598377 0.219723035 0 0 0</pose>
+      <collision name='base_footprint_fixed_joint_lump__arm_mount_link_collision_collision_1'>
+        <pose>0.009190104330000001 -0.00152186466 0.420362244 0 0 0</pose>
         <geometry>
           <box>
-            <size>0.114373 0.114373 0.09481</size>
+            <size>0.048364 0.101019 0.044849</size>
           </box>
         </geometry>
         <surface>
           <contact>
-            <ode />
+            <ode/>
           </contact>
           <friction>
             <ode>
@@ -52,16 +51,16 @@
           </friction>
         </surface>
       </collision>
-      <collision name="base_footprint_fixed_joint_lump__astra_link_collision_collision_2">
-        <pose>0.00857200063 0.00332180294 0.49856978 0 0 0</pose>
+      <collision name='base_footprint_fixed_joint_lump__astra_link_collision_collision_2'>
+        <pose>0.00480464534 -0.00148171426 0.5872497800000001 0 0 0</pose>
         <geometry>
           <box>
-            <size>0.084083 0.166992 0.050164</size>
+            <size>0.079645 0.165013 0.050164</size>
           </box>
         </geometry>
         <surface>
           <contact>
-            <ode />
+            <ode/>
           </contact>
           <friction>
             <ode>
@@ -71,8 +70,8 @@
           </friction>
         </surface>
       </collision>
-      <collision name="base_footprint_fixed_joint_lump__caster_link_collision_collision_3">
-        <pose>-0.08965176010000001 0.00013640945 0.01249999998 0 0 0</pose>
+      <collision name='base_footprint_fixed_joint_lump__caster_link_collision_collision_3'>
+        <pose>0.08965176010000001 -0.000136359457 0.01249999998 0 0 0</pose>
         <geometry>
           <sphere>
             <radius>0.012500000000000001</radius>
@@ -80,7 +79,7 @@
         </geometry>
         <surface>
           <contact>
-            <ode />
+            <ode/>
           </contact>
           <friction>
             <ode>
@@ -90,16 +89,16 @@
           </friction>
         </surface>
       </collision>
-      <collision name="base_footprint_fixed_joint_lump__left_arm_link_collision_collision_4">
-        <pose>-0.0219609873 0.144534971 0.345362959 0 0 0</pose>
+      <collision name='base_footprint_fixed_joint_lump__mast_link_collision_collision_4'>
+        <pose>0.00577471836 -0.00157622699 0.357168085 0 0 0</pose>
         <geometry>
           <box>
-            <size>0.070983 0.254439 0.2018</size>
+            <size>0.044061 0.058447 0.41</size>
           </box>
         </geometry>
         <surface>
           <contact>
-            <ode />
+            <ode/>
           </contact>
           <friction>
             <ode>
@@ -109,50 +108,12 @@
           </friction>
         </surface>
       </collision>
-      <collision name="base_footprint_fixed_joint_lump__mast_link_collision_collision_5">
-        <pose>-0.00625268749 0.00269514236 0.348488035 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>0.022292 0.04103 0.25</size>
-          </box>
-        </geometry>
-        <surface>
-          <contact>
-            <ode />
-          </contact>
-          <friction>
-            <ode>
-              <mu>0.80000000000000004</mu>
-              <mu2>0.80000000000000004</mu2>
-            </ode>
-          </friction>
-        </surface>
-      </collision>
-      <collision name="base_footprint_fixed_joint_lump__right_arm_link_collision_collision_6">
-        <pose>0.0098113317 -0.139122875 0.345362959 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>0.070983 0.254439 0.2018</size>
-          </box>
-        </geometry>
-        <surface>
-          <contact>
-            <ode />
-          </contact>
-          <friction>
-            <ode>
-              <mu>0.80000000000000004</mu>
-              <mu2>0.80000000000000004</mu2>
-            </ode>
-          </friction>
-        </surface>
-      </collision>
-      <visual name="base_footprint_fixed_joint_lump__base_link_visual">
+      <visual name='base_footprint_fixed_joint_lump__base_link_visual'>
         <pose>0 0 0.0332 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
-            <uri>model://robowheels_description/meshes/base_link.stl</uri>
+            <uri>model://robowheels_description/meshes/gs130/base_link.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -160,12 +121,12 @@
           <ambient>0.8125 0.875 0.9375 1</ambient>
         </material>
       </visual>
-      <visual name="base_footprint_fixed_joint_lump__arm_mount_link_visual_1">
-        <pose>-0.00637300074 0.0023598377 0.219723035 0 0 0</pose>
+      <visual name='base_footprint_fixed_joint_lump__arm_mount_link_visual_1'>
+        <pose>0.009190104330000001 -0.00152186466 0.420362244 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
-            <uri>model://robowheels_description/meshes/arm_mount_link.stl</uri>
+            <uri>model://robowheels_description/meshes/gs130/arm_mount_link.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -173,12 +134,12 @@
           <ambient>0.8125 0.875 0.9375 1</ambient>
         </material>
       </visual>
-      <visual name="base_footprint_fixed_joint_lump__astra_link_visual_2">
-        <pose>0.00857200063 0.00332180294 0.49856978 0 0 0</pose>
+      <visual name='base_footprint_fixed_joint_lump__astra_link_visual_2'>
+        <pose>0.00480464534 -0.00148171426 0.5872497800000001 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
-            <uri>model://robowheels_description/meshes/astra_link.stl</uri>
+            <uri>model://robowheels_description/meshes/gs130/astra_link.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -186,12 +147,12 @@
           <ambient>0.8125 0.875 0.9375 1</ambient>
         </material>
       </visual>
-      <visual name="base_footprint_fixed_joint_lump__caster_link_visual_3">
-        <pose>-0.08965176010000001 0.00013640945 0.0106680359 0 0 0</pose>
+      <visual name='base_footprint_fixed_joint_lump__caster_link_visual_3'>
+        <pose>0.08965176010000001 -0.000136359457 0.0106680359 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
-            <uri>model://robowheels_description/meshes/caster_link.stl</uri>
+            <uri>model://robowheels_description/meshes/gs130/caster_link.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -199,38 +160,12 @@
           <ambient>0.8125 0.875 0.9375 1</ambient>
         </material>
       </visual>
-      <visual name="base_footprint_fixed_joint_lump__left_arm_link_visual_4">
-        <pose>-0.0219609873 0.144534971 0.345362959 0 0 0</pose>
+      <visual name='base_footprint_fixed_joint_lump__mast_link_visual_4'>
+        <pose>0.00577471836 -0.00157622699 0.357168085 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
-            <uri>model://robowheels_description/meshes/left_arm_link.stl</uri>
-          </mesh>
-        </geometry>
-        <material>
-          <diffuse>0.8125 0.875 0.9375 1</diffuse>
-          <ambient>0.8125 0.875 0.9375 1</ambient>
-        </material>
-      </visual>
-      <visual name="base_footprint_fixed_joint_lump__mast_link_visual_5">
-        <pose>-0.00625268749 0.00269514236 0.348488035 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://robowheels_description/meshes/mast_link.stl</uri>
-          </mesh>
-        </geometry>
-        <material>
-          <diffuse>0.8125 0.875 0.9375 1</diffuse>
-          <ambient>0.8125 0.875 0.9375 1</ambient>
-        </material>
-      </visual>
-      <visual name="base_footprint_fixed_joint_lump__right_arm_link_visual_6">
-        <pose>0.0098113317 -0.139122875 0.345362959 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://robowheels_description/meshes/right_arm_link.stl</uri>
+            <uri>model://robowheels_description/meshes/gs130/mast_link.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -239,8 +174,268 @@
         </material>
       </visual>
     </link>
-    <joint name="left_wheel_joint" type="revolute">
-      <pose relative_to="base_footprint">0 0.0781561955 0.0332 0 0 0</pose>
+    <joint name='left_shoulder_pitch_joint' type='revolute'>
+      <pose relative_to='base_footprint'>0.0204875524 0.0478262031 0.432786592 0 0 0</pose>
+      <parent>base_footprint</parent>
+      <child>left_shoulder_pitch_link</child>
+      <axis>
+        <xyz>0.004103 -0.999992 -0</xyz>
+        <limit>
+          <lower>-0.65000000000000002</lower>
+          <upper>0.65000000000000002</upper>
+          <effort>5</effort>
+          <velocity>1.2</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_shoulder_pitch_link'>
+      <pose relative_to='left_shoulder_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.000659342055 0.0227863491 -5.00000085e-08 0 0 0</pose>
+        <mass>0.14999999999999999</mass>
+        <inertia>
+          <ixx>3.9872358381907728e-05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.173196390618613e-05</iyy>
+          <iyz>0</iyz>
+          <izz>4.7938595387869277e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_shoulder_pitch_link_collision_collision'>
+        <pose>-0.000659342055 0.0227863491 -5.00000085e-08 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.034524 0.051412 0.02338</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.80000000000000004</mu>
+              <mu2>0.80000000000000004</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='left_shoulder_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://robowheels_description/meshes/gs130/left_shoulder_pitch_link.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.8125 0.875 0.9375 1</diffuse>
+          <ambient>0.8125 0.875 0.9375 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_shoulder_roll_joint' type='revolute'>
+      <pose relative_to='left_shoulder_pitch_link'>0.0154513566 0.0389026698 -0.000215 0 0 0</pose>
+      <parent>left_shoulder_pitch_link</parent>
+      <child>left_shoulder_roll_link</child>
+      <axis>
+        <xyz>-0.999992 -0.004103 -0</xyz>
+        <limit>
+          <lower>-0.65000000000000002</lower>
+          <upper>0.65000000000000002</upper>
+          <effort>5</effort>
+          <velocity>1.2</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_shoulder_roll_link'>
+      <pose relative_to='left_shoulder_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0151227205 0.0550462749 -0.0552780726 0 0 0</pose>
+        <mass>0.25</mass>
+        <inertia>
+          <ixx>0.00079619693489556709</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00043655664332124258</iyy>
+          <iyz>0</iyz>
+          <izz>0.00043560207613342757</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_shoulder_roll_link_collision_collision'>
+        <pose>-0.0151227205 0.0550462749 -0.0552780726 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.042698 0.138151 0.138317</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.80000000000000004</mu>
+              <mu2>0.80000000000000004</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='left_shoulder_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://robowheels_description/meshes/gs130/left_shoulder_roll_link.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.8125 0.875 0.9375 1</diffuse>
+          <ambient>0.8125 0.875 0.9375 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_elbow_pitch_joint' type='revolute'>
+      <pose relative_to='left_shoulder_roll_link'>8.18715425e-05 0.109231575 -0.109534376 0 0 0</pose>
+      <parent>left_shoulder_roll_link</parent>
+      <child>left_elbow_pitch_link</child>
+      <axis>
+        <xyz>-0.999992 -0.004103 -0</xyz>
+        <limit>
+          <lower>-0.65000000000000002</lower>
+          <upper>0.65000000000000002</upper>
+          <effort>5</effort>
+          <velocity>1.2</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_elbow_pitch_link'>
+      <pose relative_to='left_elbow_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0174386297 0.0200351098 0.010695 0 0 0</pose>
+        <mass>0.17999999999999999</mass>
+        <inertia>
+          <ixx>9.7776031702152371e-05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>6.1192943918690287e-05</iyy>
+          <iyz>0</iyz>
+          <izz>9.3822175620834821e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_elbow_pitch_link_collision_collision'>
+        <pose>-0.0174386297 0.0200351098 0.010695 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04368 0.065931 0.0466</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.80000000000000004</mu>
+              <mu2>0.80000000000000004</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='left_elbow_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://robowheels_description/meshes/gs130/left_elbow_pitch_link.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.8125 0.875 0.9375 1</diffuse>
+          <ambient>0.8125 0.875 0.9375 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_wrist_roll_joint' type='revolute'>
+      <pose relative_to='left_elbow_pitch_link'>-0.0176273917 0.0518391666 -0.00188350492 0 0 0</pose>
+      <parent>left_elbow_pitch_link</parent>
+      <child>left_wrist_roll_link</child>
+      <axis>
+        <xyz>0.004103 -0.999992 0</xyz>
+        <limit>
+          <lower>-0.65000000000000002</lower>
+          <upper>0.65000000000000002</upper>
+          <effort>5</effort>
+          <velocity>1.2</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_wrist_roll_link'>
+      <pose relative_to='left_wrist_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-3.58544194e-06 -0.000114764659 -1.66533454e-15 0 0 0</pose>
+        <mass>0.02</mass>
+        <inertia>
+          <ixx>7.1910970306442741e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.3342933973339751e-06</iyy>
+          <iyz>0</iyz>
+          <izz>7.2006976706466675e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_wrist_roll_link_collision_collision'>
+        <pose>-3.58544194e-06 -0.000114764659 -1.66533454e-15 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.020014 0.005609 0.02</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.80000000000000004</mu>
+              <mu2>0.80000000000000004</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='left_wrist_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://robowheels_description/meshes/gs130/left_wrist_roll_link.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.8125 0.875 0.9375 1</diffuse>
+          <ambient>0.8125 0.875 0.9375 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_wheel_joint' type='revolute'>
+      <pose relative_to='base_footprint'>0 0.0781561955 0.0332 0 0 0</pose>
       <parent>base_footprint</parent>
       <child>left_wheel_link</child>
       <axis>
@@ -259,21 +454,21 @@
         </dynamics>
       </axis>
     </joint>
-    <link name="left_wheel_link">
-      <pose relative_to="left_wheel_joint">0 0 0 0 0 0</pose>
+    <link name='left_wheel_link'>
+      <pose relative_to='left_wheel_joint'>0 0 0 0 0 0</pose>
       <inertial>
-        <pose>-3.6370024e-10 -0.000586149315 1.99372303e-10 0 0 0</pose>
+        <pose>-2.94306801e-10 -0.000586141681 2.00252259e-10 0 0 0</pose>
         <mass>0.080000000000000002</mass>
         <inertia>
-          <ixx>3.5456330816517193e-05</ixx>
+          <ixx>3.5456330816581967e-05</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
-          <iyy>5.8719812896416519e-05</iyy>
+          <iyy>5.8719812896490882e-05</iyy>
           <iyz>0</iyz>
-          <izz>3.5456330816521293e-05</izz>
+          <izz>3.545633081654425e-05</izz>
         </inertia>
       </inertial>
-      <collision name="left_wheel_link_collision_collision">
+      <collision name='left_wheel_link_collision_collision'>
         <pose>0 0 0 1.570796326794896 0 0</pose>
         <geometry>
           <cylinder>
@@ -283,7 +478,7 @@
         </geometry>
         <surface>
           <contact>
-            <ode />
+            <ode/>
           </contact>
           <friction>
             <ode>
@@ -293,12 +488,12 @@
           </friction>
         </surface>
       </collision>
-      <visual name="left_wheel_link_visual">
+      <visual name='left_wheel_link_visual'>
         <pose>0 0 0 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
-            <uri>model://robowheels_description/meshes/left_wheel_link.stl</uri>
+            <uri>model://robowheels_description/meshes/gs130/left_wheel_link.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -307,8 +502,268 @@
         </material>
       </visual>
     </link>
-    <joint name="right_wheel_joint" type="revolute">
-      <pose relative_to="base_footprint">0 -0.0781561955 0.0332 0 0 0</pose>
+    <joint name='right_shoulder_pitch_joint' type='revolute'>
+      <pose relative_to='base_footprint'>0.0208924627 -0.0508699324 0.432786592 0 0 0</pose>
+      <parent>base_footprint</parent>
+      <child>right_shoulder_pitch_link</child>
+      <axis>
+        <xyz>-0.004103 0.999992 -0</xyz>
+        <limit>
+          <lower>-0.65000000000000002</lower>
+          <upper>0.65000000000000002</upper>
+          <effort>5</effort>
+          <velocity>1.2</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_shoulder_pitch_link'>
+      <pose relative_to='right_shoulder_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.000659342056 -0.0227863541 -4.99999798e-08 0 0 0</pose>
+        <mass>0.14999999999999999</mass>
+        <inertia>
+          <ixx>3.9872371361563517e-05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.173196390619418e-05</iyy>
+          <iyz>0</iyz>
+          <izz>4.7938608367524883e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_shoulder_pitch_link_collision_collision'>
+        <pose>0.000659342056 -0.0227863541 -4.99999798e-08 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.034524 0.051412 0.02338</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.80000000000000004</mu>
+              <mu2>0.80000000000000004</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='right_shoulder_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://robowheels_description/meshes/gs130/right_shoulder_pitch_link.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.8125 0.875 0.9375 1</diffuse>
+          <ambient>0.8125 0.875 0.9375 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_shoulder_roll_joint' type='revolute'>
+      <pose relative_to='right_shoulder_pitch_link'>-0.0154513566 -0.0389026698 -0.000215 0 0 0</pose>
+      <parent>right_shoulder_pitch_link</parent>
+      <child>right_shoulder_roll_link</child>
+      <axis>
+        <xyz>0.999992 0.004103 -0</xyz>
+        <limit>
+          <lower>-0.65000000000000002</lower>
+          <upper>0.65000000000000002</upper>
+          <effort>5</effort>
+          <velocity>1.2</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_shoulder_roll_link'>
+      <pose relative_to='right_shoulder_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0151227205 -0.0550462749 -0.0552780726 0 0 0</pose>
+        <mass>0.25</mass>
+        <inertia>
+          <ixx>0.00079619693489434585</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00043655664332127402</iyy>
+          <iyz>0</iyz>
+          <izz>0.00043560207613219668</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_shoulder_roll_link_collision_collision'>
+        <pose>0.0151227205 -0.0550462749 -0.0552780726 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.042698 0.138151 0.138317</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.80000000000000004</mu>
+              <mu2>0.80000000000000004</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='right_shoulder_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://robowheels_description/meshes/gs130/right_shoulder_roll_link.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.8125 0.875 0.9375 1</diffuse>
+          <ambient>0.8125 0.875 0.9375 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_elbow_pitch_joint' type='revolute'>
+      <pose relative_to='right_shoulder_roll_link'>-8.18715425e-05 -0.109231575 -0.109534376 0 0 0</pose>
+      <parent>right_shoulder_roll_link</parent>
+      <child>right_elbow_pitch_link</child>
+      <axis>
+        <xyz>0.999992 0.004103 -0</xyz>
+        <limit>
+          <lower>-0.65000000000000002</lower>
+          <upper>0.65000000000000002</upper>
+          <effort>5</effort>
+          <velocity>1.2</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_elbow_pitch_link'>
+      <pose relative_to='right_elbow_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0174386297 -0.0200351098 0.010695 0 0 0</pose>
+        <mass>0.17999999999999999</mass>
+        <inertia>
+          <ixx>9.7776031701951686e-05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>6.1192943918748834e-05</iyy>
+          <iyz>0</iyz>
+          <izz>9.3822175620678709e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_elbow_pitch_link_collision_collision'>
+        <pose>0.0174386297 -0.0200351098 0.010695 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04368 0.065931 0.0466</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.80000000000000004</mu>
+              <mu2>0.80000000000000004</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='right_elbow_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://robowheels_description/meshes/gs130/right_elbow_pitch_link.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.8125 0.875 0.9375 1</diffuse>
+          <ambient>0.8125 0.875 0.9375 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_wrist_roll_joint' type='revolute'>
+      <pose relative_to='right_elbow_pitch_link'>0.0176273917 -0.0518391666 -0.00188350492 0 0 0</pose>
+      <parent>right_elbow_pitch_link</parent>
+      <child>right_wrist_roll_link</child>
+      <axis>
+        <xyz>-0.004103 0.999992 0</xyz>
+        <limit>
+          <lower>-0.65000000000000002</lower>
+          <upper>0.65000000000000002</upper>
+          <effort>5</effort>
+          <velocity>1.2</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_wrist_roll_link'>
+      <pose relative_to='right_wrist_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>3.58544203e-06 0.000114764659 -1.90403249e-14 0 0 0</pose>
+        <mass>0.02</mass>
+        <inertia>
+          <ixx>7.1910970306416165e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.3342933973339751e-06</iyy>
+          <iyz>0</iyz>
+          <izz>7.200697670644011e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_wrist_roll_link_collision_collision'>
+        <pose>3.58544203e-06 0.000114764659 -1.90403249e-14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.020014 0.005609 0.02</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.80000000000000004</mu>
+              <mu2>0.80000000000000004</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='right_wrist_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://robowheels_description/meshes/gs130/right_wrist_roll_link.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.8125 0.875 0.9375 1</diffuse>
+          <ambient>0.8125 0.875 0.9375 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_wheel_joint' type='revolute'>
+      <pose relative_to='base_footprint'>0 -0.0781561955 0.0332 0 0 0</pose>
       <parent>base_footprint</parent>
       <child>right_wheel_link</child>
       <axis>
@@ -327,21 +782,21 @@
         </dynamics>
       </axis>
     </joint>
-    <link name="right_wheel_link">
-      <pose relative_to="right_wheel_joint">0 0 0 0 0 0</pose>
+    <link name='right_wheel_link'>
+      <pose relative_to='right_wheel_joint'>0 0 0 0 0 0</pose>
       <inertial>
-        <pose>2.94291862e-10 0.000586141681 2.00216441e-10 0 0 0</pose>
+        <pose>3.63762354e-10 0.000586149315 1.99378292e-10 0 0 0</pose>
         <mass>0.080000000000000002</mass>
         <inertia>
-          <ixx>3.5456330816527818e-05</ixx>
+          <ixx>3.5456330816532792e-05</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
-          <iyy>5.8719812896417197e-05</iyy>
+          <iyy>5.8719812896465742e-05</iyy>
           <iyz>0</iyz>
-          <izz>3.5456330816524721e-05</izz>
+          <izz>3.5456330816545362e-05</izz>
         </inertia>
       </inertial>
-      <collision name="right_wheel_link_collision_collision">
+      <collision name='right_wheel_link_collision_collision'>
         <pose>0 0 0 1.570796326794896 0 0</pose>
         <geometry>
           <cylinder>
@@ -351,7 +806,7 @@
         </geometry>
         <surface>
           <contact>
-            <ode />
+            <ode/>
           </contact>
           <friction>
             <ode>
@@ -361,12 +816,12 @@
           </friction>
         </surface>
       </collision>
-      <visual name="right_wheel_link_visual">
+      <visual name='right_wheel_link_visual'>
         <pose>0 0 0 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
-            <uri>model://robowheels_description/meshes/right_wheel_link.stl</uri>
+            <uri>model://robowheels_description/meshes/gs130/right_wheel_link.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -375,10 +830,10 @@
         </material>
       </visual>
     </link>
-    <plugin name="ignition::gazebo::systems::DiffDrive" filename="libignition-gazebo-diff-drive-system.so">
+    <plugin name='ignition::gazebo::systems::DiffDrive' filename='libignition-gazebo-diff-drive-system.so'>
       <left_joint>left_wheel_joint</left_joint>
       <right_joint>right_wheel_joint</right_joint>
-      <wheel_separation>0.15631239107433037</wheel_separation>
+      <wheel_separation>0.15631239107433084</wheel_separation>
       <wheel_radius>0.0332</wheel_radius>
       <topic>/sim/cmd_vel</topic>
       <odom_topic>/odom</odom_topic>
@@ -391,45 +846,93 @@
       <max_angular_velocity>2.0</max_angular_velocity>
       <min_angular_velocity>-2.0</min_angular_velocity>
     </plugin>
-    <plugin name="ignition::gazebo::systems::JointStatePublisher" filename="libignition-gazebo-joint-state-publisher-system.so">
+    <plugin name='ignition::gazebo::systems::JointStatePublisher' filename='libignition-gazebo-joint-state-publisher-system.so'>
       <topic>/joint_states</topic>
       <joint_name>left_wheel_joint</joint_name>
       <joint_name>right_wheel_joint</joint_name>
+      <joint_name>left_shoulder_pitch_joint</joint_name>
+      <joint_name>left_shoulder_roll_joint</joint_name>
+      <joint_name>left_elbow_pitch_joint</joint_name>
+      <joint_name>left_wrist_roll_joint</joint_name>
+      <joint_name>right_shoulder_pitch_joint</joint_name>
+      <joint_name>right_shoulder_roll_joint</joint_name>
+      <joint_name>right_elbow_pitch_joint</joint_name>
+      <joint_name>right_wrist_roll_joint</joint_name>
     </plugin>
-    <plugin name="ignition::gazebo::systems::PosePublisher" filename="libignition-gazebo-pose-publisher-system.so">
+    <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
+      <joint_name>left_shoulder_pitch_joint</joint_name>
+      <topic>/sim/arms/left_shoulder_pitch</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
+      <joint_name>left_shoulder_roll_joint</joint_name>
+      <topic>/sim/arms/left_shoulder_roll</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
+      <joint_name>left_elbow_pitch_joint</joint_name>
+      <topic>/sim/arms/left_elbow_pitch</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
+      <joint_name>left_wrist_roll_joint</joint_name>
+      <topic>/sim/arms/left_wrist_roll</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
+      <joint_name>right_shoulder_pitch_joint</joint_name>
+      <topic>/sim/arms/right_shoulder_pitch</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
+      <joint_name>right_shoulder_roll_joint</joint_name>
+      <topic>/sim/arms/right_shoulder_roll</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
+      <joint_name>right_elbow_pitch_joint</joint_name>
+      <topic>/sim/arms/right_elbow_pitch</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
+      <joint_name>right_wrist_roll_joint</joint_name>
+      <topic>/sim/arms/right_wrist_roll</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.85</cmd_max>
+    </plugin>
+    <plugin name='ignition::gazebo::systems::PosePublisher' filename='libignition-gazebo-pose-publisher-system.so'>
       <publish_model_pose>true</publish_model_pose>
+      <publish_nested_model_pose>true</publish_nested_model_pose>
       <publish_link_pose>false</publish_link_pose>
       <use_pose_vector_msg>true</use_pose_vector_msg>
       <update_frequency>30</update_frequency>
-      <publish_nested_model_pose>true</publish_nested_model_pose>
     </plugin>
-    <frame name="arm_mount_joint" attached_to="base_link">
-      <pose>-0.006373 0.00236 0.186523 0 -0 0</pose>
+    <frame name='arm_mount_joint' attached_to='base_link'>
+      <pose>0.00919 -0.001522 0.387162 0 -0 0</pose>
     </frame>
-    <frame name="arm_mount_link" attached_to="arm_mount_joint" />
-    <frame name="astra_joint" attached_to="base_link">
-      <pose>0.008572 0.003322 0.46537 0 -0 0</pose>
+    <frame name='arm_mount_link' attached_to='arm_mount_joint'/>
+    <frame name='astra_joint' attached_to='base_link'>
+      <pose>0.004805 -0.001482 0.55405 0 -0 0</pose>
     </frame>
-    <frame name="astra_link" attached_to="astra_joint" />
-    <frame name="caster_joint" attached_to="base_link">
-      <pose>-0.089652 0.000136 -0.022532 0 -0 0</pose>
+    <frame name='astra_link' attached_to='astra_joint'/>
+    <frame name='caster_joint' attached_to='base_link'>
+      <pose>0.089652 -0.000136 -0.022532 0 -0 0</pose>
     </frame>
-    <frame name="caster_link" attached_to="caster_joint" />
-    <frame name="left_arm_joint" attached_to="base_link">
-      <pose>-0.021961 0.144535 0.312163 0 -0 0</pose>
+    <frame name='caster_link' attached_to='caster_joint'/>
+    <frame name='mast_joint' attached_to='base_link'>
+      <pose>0.005775 -0.001576 0.323968 0 -0 0</pose>
     </frame>
-    <frame name="left_arm_link" attached_to="left_arm_joint" />
-    <frame name="mast_joint" attached_to="base_link">
-      <pose>-0.006253 0.002695 0.315288 0 -0 0</pose>
-    </frame>
-    <frame name="mast_link" attached_to="mast_joint" />
-    <frame name="right_arm_joint" attached_to="base_link">
-      <pose>0.009811 -0.139123 0.312163 0 -0 0</pose>
-    </frame>
-    <frame name="right_arm_link" attached_to="right_arm_joint" />
-    <frame name="base_footprint_joint" attached_to="base_footprint">
+    <frame name='mast_link' attached_to='mast_joint'/>
+    <frame name='base_footprint_joint' attached_to='base_footprint'>
       <pose>0 0 0.0332 0 -0 0</pose>
     </frame>
-    <frame name="base_link" attached_to="base_footprint_joint" />
+    <frame name='base_link' attached_to='base_footprint_joint'/>
   </model>
 </sdf>

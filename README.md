@@ -20,12 +20,94 @@ Mac 原生窗口入口：**[XQuartz + VirtualGL 原生 RViz2](docs/simulation/XQ
 
 | 模式 | 环境 | 主要能力 | 使用说明 |
 |---|---|---|---|
+| **WSL2 本地仿真** | Ubuntu 22.04 + WSLg + ROS 2 Humble | RViz2、Gazebo Fortress 原生窗口，手柄控制底盘和双臂共 8 个关节 | [一键启动与手柄操作](#wsl2-本地仿真) |
 | **XQuartz 原生 RViz** | Mac XQuartz + Docker + VirtualGL | RViz 窗口内的双臂轨迹、底盘驾驶与反馈 | [原生窗口](docs/simulation/XQUARTZ.md) |
 | **虚拟硬件与 RViz** | Mac Docker，ROS 2 Humble + ros2_control | 浏览器 RViz、双臂 10 关节轨迹、差速底盘、里程计与反馈 | [控制环境](docs/simulation/ROS2_CONTROL.md) |
 | **底盘物理仿真** | Mac Docker，ROS 2 Humble + Gazebo Fortress | STEP 外观模型、底盘运动、重力与简化碰撞、网页三维显示 | [Gazebo 仿真](docs/simulation/README.md) |
 | **真机运行** | RDK X5，Ubuntu 22.04 / RDK OS 3.5.0 | 电机与编码器、手柄、Astra RGB、GS130 双目与 IMU | [硬件记录](HARDWARE.md)、[ROS 包说明](ros2_ws/src/robowheels/README.md) |
 
 虚拟硬件模式用于控制链路与运动学验证；需要地面接触和碰撞时使用 Gazebo 模式。真机硬件的实测结论、迁移参数和未确认项以 [HARDWARE.md](HARDWARE.md) 为准。
+
+## WSL2 本地仿真
+
+在已配置好 ROS 2 Humble 和 WSLg 的 Ubuntu 22.04 终端中运行以下命令，Windows 桌面会打开 RViz2 和 Gazebo 两个窗口。
+
+```bash
+cd ~/RoboWheels
+./sim.sh
+```
+
+| 在仓库根目录运行 | 效果 |
+|---|---|
+| [`./rviz.sh`](rviz.sh) | 只打开 RViz2，Gazebo 在后台计算物理运动 |
+| [`./gazebo.sh`](gazebo.sh) | 只打开 Gazebo，查看车体、地面和障碍物 |
+| [`./sim.sh`](sim.sh) | 同时打开两个窗口 |
+| [`./stop_sim.sh`](stop_sim.sh) | 关闭两个窗口，停止后台仿真和手柄节点 |
+
+首次启动会自动构建描述包和仿真包，加载已从 STEP 导出的 GS130 模型，并启动手柄驱动。RViz2 会等待 Gazebo 发布关节状态。先开一个窗口、再用另一条命令补开第二个窗口时，两者共享同一台模拟小车。关闭窗口后后台仿真仍在运行，结束时请执行 `./stop_sim.sh`。
+
+### 手柄操作
+
+**按住 R2，左摇杆前推即朝 GS130WI 双目相机方向前进。** 左摇杆后拉倒车，左右移动转向。松开 R2 停车。线速度上限为 0.3 m/s，角速度上限为 2 rad/s。
+
+按住 **L1 选左臂**、**R1 选右臂**，同时按住 **L1 + R1** 可联动双臂。每侧有四个可动关节。
+
+| 摇杆方向 | 所选机械臂的动作 |
+|---|---|
+| 左摇杆上下 | 肩部俯仰 |
+| 左摇杆左右 | 肩部侧摆 |
+| 右摇杆上下 | J3 肘部俯仰 |
+| 右摇杆左右 | J4 腕部旋转 |
+
+松开选臂键后，机械臂保持当前目标姿态。按 **Start** 使双臂回到 STEP 装配姿态。选臂或回零时，底盘停止响应驾驶输入。
+
+**右摇杆排查**　按住 L1 或 R1 推动右摇杆，观察下方的 `/joy` 输出。模拟模式下，`axes[3]` 控制 J3，`axes[2]` 控制 J4。数字模式下，上下对应按钮索引 0 和 2，左右对应 3 和 1。程序自动识别这两种输入，也支持十字键。如果轴和按钮都没有变化，按手柄上的 **MODE/ANALOG** 切换到模拟模式后再试。
+
+WSL 手柄的关节目标范围为 ±0.60 rad。Gazebo 位置控制器的速度上限为 0.85 rad/s，低于模型的关节速度限制 1.2 rad/s，以便在接近限位时及时反向。
+
+以上映射用于 WSL 仿真中的 Microntek USB 手柄。`/joy` 的按钮索引从 0 开始，L1、R1、R2、Start 依次对应 `4、5、7、9`。其他手柄可按下文检查实际索引。映射见 [sim_gamepad.py](ros2_ws/src/robowheels_sim/scripts/sim_gamepad.py)。
+
+### 首次配置与 USB 手柄接入
+
+启动脚本使用 WSLg 和 systemd 用户服务。已配置 ROS 2 Humble 软件源的 Ubuntu 22.04 可用以下命令补齐依赖。
+
+```bash
+sudo apt update
+sudo apt install python3-colcon-common-extensions ros-humble-rviz2 \
+  ros-humble-robot-state-publisher ros-humble-ros-gz-sim \
+  ros-humble-ros-gz-bridge ros-humble-joy-linux
+```
+
+如果 Ubuntu 中已有可读的 `/dev/input/js0`，可直接启动。否则保持 WSL 终端打开，在 **Windows 管理员 PowerShell** 中安装 usbipd-win，安装后重新打开管理员 PowerShell。
+
+```powershell
+winget install --interactive --exact dorssel.usbipd-win
+```
+
+运行 `usbipd list`，找到手柄所在行。本机手柄的 VID:PID 为 `0079:0006`。把示例中的 `2-3` 换成实际 BUSID。首次共享执行 `bind`，重新插拔后按当前 BUSID 再执行 `attach`。
+
+```powershell
+usbipd bind --busid 2-3
+usbipd attach --wsl --busid 2-3
+```
+
+回到 **WSL Ubuntu** 检查设备。若设备编号为 `js1`，先执行 `./stop_sim.sh`，再用 `JOY_DEV=/dev/input/js1 ./sim.sh` 启动。
+
+```bash
+ls -l /dev/input/js*
+```
+
+### 检查手柄输入和启动日志
+
+在另一个 Ubuntu 终端执行以下命令。按键时观察 `buttons`，推动摇杆时观察 `axes`，按 `Ctrl+C` 结束查看。
+
+```bash
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=43
+ros2 topic echo /joy
+```
+
+如果窗口未出现或模型没有响应，运行 `journalctl --user -u robowheels-physics -u robowheels-rviz -u robowheels-gazebo -n 60 --no-pager` 查看日志。启动流程见 [scripts/wsl_sim.sh](scripts/wsl_sim.sh)。
 
 ## 快速开始：浏览器 RViz 与整车控制
 
@@ -75,9 +157,9 @@ docker compose -f compose.sim.yaml up --build -d
 
 打开 **[底盘三维仿真网页](http://localhost:18080)**，使用按钮或 W/A/S/D 控制底盘，也可通过 Foxglove 连接 `ws://localhost:8765` 查看 ROS 数据。
 
-该模式包含重力、轮子接触、简化碰撞体和测试障碍物。机械臂保持固定装配姿态，质量、惯量与摩擦参数仍为估算值。详细操作见 [仿真说明](docs/simulation/README.md)。
+该模式包含重力、轮子接触、简化碰撞体和测试障碍物。默认网页控制底盘，双臂手柄控制见 [WSL2 本地仿真](#wsl2-本地仿真)。质量、惯量与摩擦参数仍为估算值。详细操作见 [仿真说明](docs/simulation/README.md)。
 
-两个本地环境使用不同的 ROS 域，可同时运行；端口仅映射到本机回环地址。
+以下两个 Docker 环境使用不同的 ROS 域，可同时运行。端口仅映射到本机回环地址。
 
 | 环境 | ROS_DOMAIN_ID | 网页入口 | 附加入口 |
 |---|---|---|---|
@@ -115,7 +197,7 @@ docker compose -f compose.sim.yaml up --build -d
 
 | 模型 | 用途 |
 |---|---|
-| [robot.urdf](ros2_ws/src/robowheels_description/urdf/robot.urdf) / [robot.sdf](ros2_ws/src/robowheels_description/urdf/robot.sdf) | Gazebo 底盘仿真，双臂固定 |
+| [robot.urdf](ros2_ws/src/robowheels_description/urdf/robot.urdf) / [robot.sdf](ros2_ws/src/robowheels_description/urdf/robot.sdf) | WSL2 与 Gazebo 使用的 GS130 模型，104 个零件实例，双臂各 4 个可动关节，双目相机朝向为 +X |
 | [robot_control.urdf](ros2_ws/src/robowheels_description/urdf/robot_control.urdf) | 双臂可动模型与整车 ros2_control 虚拟硬件 |
 
 已完成的软件验证包括：

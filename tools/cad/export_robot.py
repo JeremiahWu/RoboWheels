@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'ros2_ws/src/robowheels_description'
 CFG = json.loads((ROOT / 'tools/cad/model_config.json').read_text())
 SOURCE = ROOT / 'step/robot.STEP'
+GS130_STEP = 'a726c412c92a0921116bb8dcd5bd87b85d46945e7781c8d9479bebe6126c39d9'
 
 
 def vec(values):
@@ -41,14 +42,42 @@ def box_bounds(shape):
     return np.array([a.X(), a.Y(), a.Z()]), np.array([b.X(), b.Y(), b.Z()])
 
 
+def gs130_arms(instances, rotation, origin, groups):
+    from export_control_robot import hub_axis
+
+    # Offsets within each 18-part arm, ordered from the mast to the wrist.
+    segments = [
+        ('shoulder_pitch', 15, [15, 17, 0, 3], 0.15),
+        ('shoulder_roll', 1, [1, 2, 4, 5, 6, 7, 10], 0.25),
+        ('elbow_pitch', 8, [8, 9, 11, 12], 0.18),
+        ('wrist_roll', 13, [13], 0.02),
+    ]
+    joints = {}
+    for side, start in [('left', 36), ('right', 84)]:
+        groups['arm_mount_link'].extend([start + 14, start + 16])
+        parent = 'base_link'
+        for label, hub, parts, mass in segments:
+            center, axis, radius = hub_axis(instances[start + hub][0])
+            if abs(radius - 10) > 0.1:
+                raise ValueError(f'Unexpected hub radius at {start + hub}')
+            name = f'{side}_{label}_link'
+            groups[name] = [start + i for i in parts]
+            joints[name] = (parent, rotation @ (center - origin) / 1000, rotation @ axis, mass)
+            parent = name
+    return joints
+
+
 def main():
     digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
-    if digest != CFG['step_sha256']:
+    if digest not in (CFG['step_sha256'], GS130_STEP):
         raise RuntimeError('STEP changed: inspect the assembly and update model_config.json first')
     doc, instances = load_instances(SOURCE)
     # Extracted cylinder axes and the largest chassis plate normal (see axes.py).
     up = np.array(CFG['cad_up_axis']); up /= np.linalg.norm(up)
     left = np.array(CFG['cad_left_axis']); left -= up * np.dot(left, up); left /= np.linalg.norm(left)
+    if digest == GS130_STEP:
+        # The stereo camera faces the caster end of the chassis.
+        left = -left
     forward = np.cross(left, up)
     rotation = np.array([forward, left, up])
     wheel_centers = []
@@ -56,6 +85,8 @@ def main():
         lo, hi = box_bounds(instances[index][0])
         point = np.array(axis_point)
         wheel_centers.append(point + left * np.dot((lo + hi) / 2 - point, left))
+    if digest == GS130_STEP:
+        wheel_centers.reverse()
     origin = sum(wheel_centers) / 2
     radius = CFG['wheel_radius_m']
     separation = float(np.linalg.norm(wheel_centers[0] - wheel_centers[1]) / 1000)
@@ -74,7 +105,26 @@ def main():
         'astra_link': [34, 35, 36], 'left_wheel_link': [11], 'right_wheel_link': [8],
         'caster_link': [2],
     }
-    OUT.joinpath('meshes').mkdir(exist_ok=True)
+    mesh_dir = Path('meshes')
+    arm_joints = {}
+    if digest == GS130_STEP:
+        # The GS130 assembly has shorter arms and a different part order.
+        # Keep its meshes separate from those used by robot_control.urdf.
+        mesh_dir /= 'gs130'
+        groups.update({
+            'base_link': [i for i in range(32) if i not in (2, 8, 11)]
+                         + [35, 54] + list(range(56, 84)),
+            'mast_link': [55, 102],
+            'arm_mount_link': [103],
+            'left_wheel_link': [8], 'right_wheel_link': [11],
+            'astra_link': [32, 33, 34],
+        })
+        del groups['left_arm_link'], groups['right_arm_link']
+        arm_joints = gs130_arms(instances, rotation, origin, groups)
+        if sorted(i for ids in groups.values() for i in ids) != list(range(len(instances))):
+            raise ValueError('Expected every STEP instance exactly once')
+        report['note'] = 'GS130 faces +X. Eight arm axes from STEP. Mass, inertia, friction and joint limits estimated.'
+    (OUT / mesh_dir).mkdir(parents=True, exist_ok=True)
     for name, ids in groups.items():
         compound = TopoDS_Compound(); builder = BRep_Builder(); builder.MakeCompound(compound)
         for index in ids:
@@ -92,18 +142,22 @@ def main():
             center[0] = center[2] = 0
         if name == 'base_link':
             center = np.zeros(3)
+        parent = 'base_link'
+        if name in arm_joints:
+            parent, center, axis, mass = arm_joints[name]
+        else:
+            mass = CFG['masses_kg'][name]
         local = gp_Trsf(); local.SetTranslationPart(gp_Vec(*(-center)))
         shape = BRepBuilderAPI_Transform(world_shape, local, True).Shape()
         BRepMesh_IncrementalMesh(shape, CFG['mesh_deflection_m'], False, 0.35, True).Perform()
         writer = StlAPI_Writer(); writer.ASCIIMode = False
-        if not writer.Write(shape, str(OUT / 'meshes' / f'{name}.stl')):
+        if not writer.Write(shape, str(OUT / mesh_dir / f'{name}.stl')):
             raise RuntimeError(f'STL export failed: {name}')
         link = child(robot, 'link', name=name)
         visual = child(link, 'visual')
-        child(child(visual, 'geometry'), 'mesh', filename=f'package://robowheels_description/meshes/{name}.stl')
+        child(child(visual, 'geometry'), 'mesh', filename=f'package://robowheels_description/{mesh_dir.as_posix()}/{name}.stl')
         material = child(visual, 'material', name=f'{name}_material')
         child(material, 'color', rgba='0.12 0.12 0.14 1' if is_wheel else '0.65 0.7 0.75 1')
-        mass = CFG['masses_kg'][name]
         inertial = child(link, 'inertial')
         com = (low + high) / 2 - center
         child(inertial, 'origin', xyz=vec(com)); child(inertial, 'mass', value=mass)
@@ -123,9 +177,15 @@ def main():
             child(collision, 'origin', xyz=vec(com))
             child(child(collision, 'geometry'), 'box', size=vec(size))
         if name != 'base_link':
-            joint = child(robot, 'joint', name=name.replace('_link', '_joint'), type='continuous' if is_wheel else 'fixed')
-            child(joint, 'parent', link='base_link'); child(joint, 'child', link=name)
-            child(joint, 'origin', xyz=vec(center))
+            kind = 'continuous' if is_wheel else 'fixed'
+            if name in arm_joints:
+                kind = 'revolute'
+            joint = child(robot, 'joint', name=name.replace('_link', '_joint'), type=kind)
+            child(joint, 'parent', link=parent); child(joint, 'child', link=name)
+            child(joint, 'origin', xyz=vec(center - report['groups'][parent]['origin_m']))
+            if name in arm_joints:
+                child(joint, 'axis', xyz=vec(axis))
+                child(joint, 'limit', lower=-0.65, upper=0.65, effort=5, velocity=1.2)
             if is_wheel:
                 child(joint, 'axis', xyz='0 1 0'); child(joint, 'limit', effort=2, velocity=20)
                 child(joint, 'dynamics', damping=0.01, friction=0)
@@ -145,6 +205,16 @@ def main():
     states = child(gz, 'plugin', filename='libignition-gazebo-joint-state-publisher-system.so', name='ignition::gazebo::systems::JointStatePublisher')
     child(states, 'topic').text = '/joint_states'
     child(states, 'joint_name').text = 'left_wheel_joint'; child(states, 'joint_name').text = 'right_wheel_joint'
+    for link_name in arm_joints:
+        name = link_name.removesuffix('_link')
+        child(states, 'joint_name').text = name + '_joint'
+        controller = child(gz, 'plugin', filename='libignition-gazebo-joint-position-controller-system.so',
+                           name='ignition::gazebo::systems::JointPositionController')
+        child(controller, 'joint_name').text = name + '_joint'
+        child(controller, 'topic').text = '/sim/arms/' + name
+        child(controller, 'use_velocity_commands').text = 'true'
+        # Stay below the 1.2 rad/s DART joint velocity limit in Fortress.
+        child(controller, 'cmd_max').text = '0.85'
     poses = child(gz, 'plugin', filename='libignition-gazebo-pose-publisher-system.so', name='ignition::gazebo::systems::PosePublisher')
     for tag, value in {'publish_model_pose': 'true', 'publish_nested_model_pose': 'true', 'publish_link_pose': 'false', 'use_pose_vector_msg': 'true', 'update_frequency': '30'}.items():
         child(poses, tag).text = value
