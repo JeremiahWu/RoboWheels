@@ -336,4 +336,4 @@ docs/                          # 架构、开发、硬件、导航、仿真文�
 
 运行必需的 STL、URDF/SDF、网页图标、前端依赖及许可证随仓库保留，克隆后无需原始 STEP 即可运行仿真。
 
-原始 `step/robot.STEP` 仅用于重建机械模型，保留在本机并由 Git 忽略，来源与校验和见 [STEP 说明](step/README.md)。缓存、构建产物、录包、本地配置和 `.local/` 中的检查记录不提交；忽略规则见 [.gitignore](.gitignore) 和 [.dockerignore](.dockerignore)。
+原始 `step/robot.STEP` 仅用于重建机械模型，纳入 Git 版本管理，来源与校验和见 [STEP 说明](step/README.md)。缓存、构建产物、录包、本地配置和 `.local/` 中的检查记录不提交；忽略规则见 [.gitignore](.gitignore) 和 [.dockerignore](.dockerignore)。

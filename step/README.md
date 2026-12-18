@@ -1,11 +1,11 @@
 # 本地机械模型源文件
 
-将原始装配模型放在 `step/robot.STEP`。原始 CAD 不进入 Git，也不进入 Docker 构建上下文；请自行保留备份。
+将原始装配模型放在 `step/robot.STEP`。原始 CAD 由 Git 管理。Docker 构建使用导出的模型文件。
 
 当前转换脚本所对应的 SHA-256：
 
 ```text
-3312c97f8f197c85c103d2350e4d5f492de02710f13549223610624c20c9dcea
+a726c412c92a0921116bb8dcd5bd87b85d46945e7781c8d9479bebe6126c39d9
 ```
 
 运行网页、Gazebo 和 RViz 不需要原始 STEP：仓库保留了描述包中的 URDF/SDF 和 STL 网格。

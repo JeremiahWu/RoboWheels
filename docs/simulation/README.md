@@ -69,7 +69,7 @@ SDF：同目录 `robot.sdf`，由 Fortress 的 libsdformat 转换；固定连杆
 
 ## 重建转换结果
 
-原始 `step/robot.STEP` 仅在本机保存，不提交到 Git，详见 [源模型说明](../../step/README.md)。普通运行使用仓库中的 STL 和 URDF/SDF，不需要 STEP。
+原始 `step/robot.STEP` 由 Git 管理，用于重建机械模型，详见 [源模型说明](../../step/README.md)。普通运行使用仓库中的 STL 和 URDF/SDF，不需要 STEP。
 
 工具链固定在 `docker/cad.Dockerfile`，无需在 Mac 全局安装 CAD 库：
 

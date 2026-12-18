@@ -26,10 +26,8 @@ compose.override.yml
 .Xauthority
 Xauthority
 
-# Raw CAD stays local; exported runtime meshes and URDF/SDF are versioned.
+# Local CAD working files.
 /models/
-/step/*
-!/step/README.md
 solver.bin
 
 # colcon build artifacts
