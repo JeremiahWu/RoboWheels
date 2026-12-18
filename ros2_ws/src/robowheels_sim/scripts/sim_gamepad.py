@@ -10,22 +10,26 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Joy
 from std_msgs.msg import Float64
 
-# Leave clearance from the Gazebo joint stops at +/-0.65 rad so the
-# velocity-based position controllers can reverse immediately.
-ARM_TARGET_LIMIT = 0.60
+ARM_STOP_MARGIN = 0.05
 
 
 class SimGamepad(Node):
     def __init__(self):
-        super().__init__('sim_gamepad')
+        super().__init__('sim_gamepad', automatically_declare_parameters_from_overrides=True)
         self.drive = self.create_publisher(Twist, '/cmd_vel', 1)
         self.arms = {}
         self.targets = {}
+        self.arm_ranges = {}
         for side in ('left', 'right'):
             for joint in ('shoulder_pitch', 'shoulder_roll', 'elbow_pitch', 'wrist_roll'):
                 name = f'{side}_{joint}'
+                param = f'arm.{name}'
+                if not self.has_parameter(param):
+                    continue
+                lower, home, upper = self.get_parameter(param).value
                 self.arms[name] = self.create_publisher(Float64, f'/sim/arms/{name}', 1)
-                self.targets[name] = 0.0
+                self.arm_ranges[name] = (lower + ARM_STOP_MARGIN, home, upper - ARM_STOP_MARGIN)
+                self.targets[name] = home
         self.last_input = None
         self.driving = False
         self.create_subscription(Joy, '/joy', self.receive, qos_profile_sensor_data)
@@ -74,8 +78,11 @@ class SimGamepad(Node):
             for joint, value in (('shoulder_pitch', y), ('shoulder_roll', x),
                                  ('elbow_pitch', elbow), ('wrist_roll', wrist)):
                 name = f'{side}_{joint}'
+                if name not in self.arms:
+                    continue
+                lower, home, upper = self.arm_ranges[name]
                 target = self.targets[name] + 0.65 * dt * value
-                self.targets[name] = 0.0 if reset else max(-ARM_TARGET_LIMIT, min(ARM_TARGET_LIMIT, target))
+                self.targets[name] = home if reset else max(lower, min(upper, target))
                 self.arms[name].publish(Float64(data=self.targets[name]))
 
 

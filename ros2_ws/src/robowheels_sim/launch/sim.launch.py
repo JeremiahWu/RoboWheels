@@ -1,6 +1,7 @@
 """Start a headless Fortress world and the ROS interfaces; GUI is optional."""
 import os
 from pathlib import Path
+import xml.etree.ElementTree as ET
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess, SetEnvironmentVariable
@@ -16,11 +17,24 @@ def generate_launch_description():
     # Absolute mesh paths also work in Gazebo after URDF -> SDF conversion.
     gazebo_robot = robot.replace('package://robowheels_description/', str(description) + '/')
     gamepad = IfCondition(LaunchConfiguration('gamepad'))
-    arm_bridges = [
-        f'/sim/arms/{side}_{joint}@std_msgs/msg/Float64]ignition.msgs.Double'
-        for side in ('left', 'right')
-        for joint in ('shoulder_pitch', 'shoulder_roll', 'elbow_pitch', 'wrist_roll')
-    ]
+    model = ET.fromstring(robot)
+    arm_bridges = []
+    arm_parameters = {}
+    for plugin in model.findall('./gazebo/plugin'):
+        topic = plugin.findtext('topic', '')
+        if not topic.startswith('/sim/arms/'):
+            continue
+        name = topic.rsplit('/', 1)[1]
+        joint = model.find(f"./joint[@name='{plugin.findtext('joint_name')}']")
+        limit = joint.find('limit')
+        arm_parameters[f'arm.{name}'] = [
+            float(limit.get('lower')),
+            float(plugin.findtext('initial_position', '0')),
+            float(limit.get('upper')),
+        ]
+        arm_bridges.append(f'{topic}@std_msgs/msg/Float64]ignition.msgs.Double')
+    arm_nodes = [Node(package='ros_gz_bridge', executable='parameter_bridge', name='arm_bridge',
+                      arguments=arm_bridges, condition=gamepad, output='screen')] if arm_bridges else []
     return LaunchDescription([
         DeclareLaunchArgument('gamepad', default_value='false'),
         DeclareLaunchArgument('world', default_value=str(simulation / 'worlds/empty.sdf')),
@@ -43,9 +57,9 @@ def generate_launch_description():
         Node(package='joy_linux', executable='joy_linux_node', name='sim_joy', condition=gamepad,
              parameters=[{'dev': LaunchConfiguration('joy_dev'), 'deadzone': 0.10,
                           'autorepeat_rate': 20.0}], output='screen'),
-        Node(package='robowheels_sim', executable='sim_gamepad.py', condition=gamepad, output='screen'),
-        Node(package='ros_gz_bridge', executable='parameter_bridge', name='arm_bridge',
-             arguments=arm_bridges, condition=gamepad, output='screen'),
+        Node(package='robowheels_sim', executable='sim_gamepad.py', condition=gamepad,
+             parameters=[arm_parameters], output='screen'),
+        *arm_nodes,
         Node(package='robowheels_sim', executable='web_viewer.py',
              condition=IfCondition(LaunchConfiguration('web')),
              parameters=[{'use_sim_time': True}], output='screen'),

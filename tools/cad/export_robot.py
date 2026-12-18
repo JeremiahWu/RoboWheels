@@ -26,6 +26,22 @@ CFG = json.loads((ROOT / 'tools/cad/model_config.json').read_text())
 SOURCE = ROOT / 'step/robot.STEP'
 GS130_STEP = 'a726c412c92a0921116bb8dcd5bd87b85d46945e7781c8d9479bebe6126c39d9'
 
+# (lower, home, upper) in degrees relative to the STEP assembly.
+GS130_ARM_POSE = {
+    'left_shoulder_pitch': (-40, 15, 65),
+    'right_shoulder_pitch': (-65, -15, 40),
+    'shoulder_roll': (-20, 25, 50),
+    'elbow_pitch': (-65, -15, 55),
+    'wrist_roll': (-150, 0, 150),
+}
+
+
+def gs130_arm_range(name):
+    angles = GS130_ARM_POSE.get(name)
+    if angles is None:
+        angles = GS130_ARM_POSE[name.split('_', 1)[1]]
+    return [math.radians(angle) for angle in angles]
+
 
 def vec(values):
     return ' '.join(f'{v:.9g}' for v in values)
@@ -185,7 +201,8 @@ def main():
             child(joint, 'origin', xyz=vec(center - report['groups'][parent]['origin_m']))
             if name in arm_joints:
                 child(joint, 'axis', xyz=vec(axis))
-                child(joint, 'limit', lower=-0.65, upper=0.65, effort=5, velocity=1.2)
+                lower, _, upper = gs130_arm_range(name.removesuffix('_link'))
+                child(joint, 'limit', lower=lower, upper=upper, effort=5, velocity=1.2)
             if is_wheel:
                 child(joint, 'axis', xyz='0 1 0'); child(joint, 'limit', effort=2, velocity=20)
                 child(joint, 'dynamics', damping=0.01, friction=0)
@@ -212,6 +229,7 @@ def main():
                            name='ignition::gazebo::systems::JointPositionController')
         child(controller, 'joint_name').text = name + '_joint'
         child(controller, 'topic').text = '/sim/arms/' + name
+        child(controller, 'initial_position').text = str(gs130_arm_range(name)[1])
         child(controller, 'use_velocity_commands').text = 'true'
         # Stay below the 1.2 rad/s DART joint velocity limit in Fortress.
         child(controller, 'cmd_max').text = '0.85'

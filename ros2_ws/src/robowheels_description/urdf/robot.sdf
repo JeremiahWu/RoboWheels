@@ -181,8 +181,8 @@
       <axis>
         <xyz>0.004103 -0.999992 -0</xyz>
         <limit>
-          <lower>-0.65000000000000002</lower>
-          <upper>0.65000000000000002</upper>
+          <lower>-0.69813170079773179</lower>
+          <upper>1.134464013796314</upper>
           <effort>5</effort>
           <velocity>1.2</velocity>
         </limit>
@@ -246,8 +246,8 @@
       <axis>
         <xyz>-0.999992 -0.004103 -0</xyz>
         <limit>
-          <lower>-0.65000000000000002</lower>
-          <upper>0.65000000000000002</upper>
+          <lower>-0.3490658503988659</lower>
+          <upper>0.87266462599716477</upper>
           <effort>5</effort>
           <velocity>1.2</velocity>
         </limit>
@@ -311,8 +311,8 @@
       <axis>
         <xyz>-0.999992 -0.004103 -0</xyz>
         <limit>
-          <lower>-0.65000000000000002</lower>
-          <upper>0.65000000000000002</upper>
+          <lower>-1.134464013796314</lower>
+          <upper>0.95993108859688125</upper>
           <effort>5</effort>
           <velocity>1.2</velocity>
         </limit>
@@ -376,8 +376,8 @@
       <axis>
         <xyz>0.004103 -0.999992 0</xyz>
         <limit>
-          <lower>-0.65000000000000002</lower>
-          <upper>0.65000000000000002</upper>
+          <lower>-2.617993877991494</lower>
+          <upper>2.617993877991494</upper>
           <effort>5</effort>
           <velocity>1.2</velocity>
         </limit>
@@ -509,8 +509,8 @@
       <axis>
         <xyz>-0.004103 0.999992 -0</xyz>
         <limit>
-          <lower>-0.65000000000000002</lower>
-          <upper>0.65000000000000002</upper>
+          <lower>-1.134464013796314</lower>
+          <upper>0.69813170079773179</upper>
           <effort>5</effort>
           <velocity>1.2</velocity>
         </limit>
@@ -574,8 +574,8 @@
       <axis>
         <xyz>0.999992 0.004103 -0</xyz>
         <limit>
-          <lower>-0.65000000000000002</lower>
-          <upper>0.65000000000000002</upper>
+          <lower>-0.3490658503988659</lower>
+          <upper>0.87266462599716477</upper>
           <effort>5</effort>
           <velocity>1.2</velocity>
         </limit>
@@ -639,8 +639,8 @@
       <axis>
         <xyz>0.999992 0.004103 -0</xyz>
         <limit>
-          <lower>-0.65000000000000002</lower>
-          <upper>0.65000000000000002</upper>
+          <lower>-1.134464013796314</lower>
+          <upper>0.95993108859688125</upper>
           <effort>5</effort>
           <velocity>1.2</velocity>
         </limit>
@@ -704,8 +704,8 @@
       <axis>
         <xyz>-0.004103 0.999992 0</xyz>
         <limit>
-          <lower>-0.65000000000000002</lower>
-          <upper>0.65000000000000002</upper>
+          <lower>-2.617993877991494</lower>
+          <upper>2.617993877991494</upper>
           <effort>5</effort>
           <velocity>1.2</velocity>
         </limit>
@@ -864,48 +864,56 @@
       <topic>/sim/arms/left_shoulder_pitch</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.2617993877991494</initial_position>
     </plugin>
     <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
       <joint_name>left_shoulder_roll_joint</joint_name>
       <topic>/sim/arms/left_shoulder_roll</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.4363323129985824</initial_position>
     </plugin>
     <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
       <joint_name>left_elbow_pitch_joint</joint_name>
       <topic>/sim/arms/left_elbow_pitch</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>-0.2617993877991494</initial_position>
     </plugin>
     <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
       <joint_name>left_wrist_roll_joint</joint_name>
       <topic>/sim/arms/left_wrist_roll</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.0</initial_position>
     </plugin>
     <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
       <joint_name>right_shoulder_pitch_joint</joint_name>
       <topic>/sim/arms/right_shoulder_pitch</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>-0.2617993877991494</initial_position>
     </plugin>
     <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
       <joint_name>right_shoulder_roll_joint</joint_name>
       <topic>/sim/arms/right_shoulder_roll</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.4363323129985824</initial_position>
     </plugin>
     <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
       <joint_name>right_elbow_pitch_joint</joint_name>
       <topic>/sim/arms/right_elbow_pitch</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>-0.2617993877991494</initial_position>
     </plugin>
     <plugin name='ignition::gazebo::systems::JointPositionController' filename='libignition-gazebo-joint-position-controller-system.so'>
       <joint_name>right_wrist_roll_joint</joint_name>
       <topic>/sim/arms/right_wrist_roll</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.0</initial_position>
     </plugin>
     <plugin name='ignition::gazebo::systems::PosePublisher' filename='libignition-gazebo-pose-publisher-system.so'>
       <publish_model_pose>true</publish_model_pose>

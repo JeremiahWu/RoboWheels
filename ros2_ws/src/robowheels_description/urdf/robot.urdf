@@ -243,7 +243,7 @@
     <child link="left_shoulder_pitch_link" />
     <origin xyz="0.0204875524 0.0478262031 0.399586592" />
     <axis xyz="0.00410256051 -0.999991584 -1.13884596e-15" />
-    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+    <limit lower="-0.6981317007977318" upper="1.1344640137963142" effort="5" velocity="1.2" />
   </joint>
   <gazebo reference="left_shoulder_pitch_link">
     <mu1>0.8</mu1>
@@ -275,7 +275,7 @@
     <child link="left_shoulder_roll_link" />
     <origin xyz="0.0154513566 0.0389026698 -0.000215" />
     <axis xyz="-0.999991584 -0.00410256051 -5.13825094e-15" />
-    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+    <limit lower="-0.3490658503988659" upper="0.8726646259971648" effort="5" velocity="1.2" />
   </joint>
   <gazebo reference="left_shoulder_roll_link">
     <mu1>0.8</mu1>
@@ -307,7 +307,7 @@
     <child link="left_elbow_pitch_link" />
     <origin xyz="8.18715425e-05 0.109231575 -0.109534376" />
     <axis xyz="-0.999991584 -0.00410256051 -2.43902121e-15" />
-    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+    <limit lower="-1.1344640137963142" upper="0.9599310885968813" effort="5" velocity="1.2" />
   </joint>
   <gazebo reference="left_elbow_pitch_link">
     <mu1>0.8</mu1>
@@ -339,7 +339,7 @@
     <child link="left_wrist_roll_link" />
     <origin xyz="-0.0176273917 0.0518391666 -0.00188350492" />
     <axis xyz="0.00410256051 -0.999991584 6.55725474e-16" />
-    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+    <limit lower="-2.6179938779914944" upper="2.6179938779914944" effort="5" velocity="1.2" />
   </joint>
   <gazebo reference="left_wrist_roll_link">
     <mu1>0.8</mu1>
@@ -371,7 +371,7 @@
     <child link="right_shoulder_pitch_link" />
     <origin xyz="0.0208924627 -0.0508699324 0.399586592" />
     <axis xyz="-0.00410256051 0.999991584 -7.6371201e-16" />
-    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+    <limit lower="-1.1344640137963142" upper="0.6981317007977318" effort="5" velocity="1.2" />
   </joint>
   <gazebo reference="right_shoulder_pitch_link">
     <mu1>0.8</mu1>
@@ -403,7 +403,7 @@
     <child link="right_shoulder_roll_link" />
     <origin xyz="-0.0154513566 -0.0389026698 -0.000215" />
     <axis xyz="0.999991584 0.00410256051 -6.12010442e-15" />
-    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+    <limit lower="-0.3490658503988659" upper="0.8726646259971648" effort="5" velocity="1.2" />
   </joint>
   <gazebo reference="right_shoulder_roll_link">
     <mu1>0.8</mu1>
@@ -435,7 +435,7 @@
     <child link="right_elbow_pitch_link" />
     <origin xyz="-8.18715425e-05 -0.109231575 -0.109534376" />
     <axis xyz="0.999991584 0.00410256051 -3.39311912e-15" />
-    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+    <limit lower="-1.1344640137963142" upper="0.9599310885968813" effort="5" velocity="1.2" />
   </joint>
   <gazebo reference="right_elbow_pitch_link">
     <mu1>0.8</mu1>
@@ -467,7 +467,7 @@
     <child link="right_wrist_roll_link" />
     <origin xyz="0.0176273917 -0.0518391666 -0.00188350492" />
     <axis xyz="-0.00410256051 0.999991584 1.06143393e-15" />
-    <limit lower="-0.65" upper="0.65" effort="5" velocity="1.2" />
+    <limit lower="-2.6179938779914944" upper="2.6179938779914944" effort="5" velocity="1.2" />
   </joint>
   <gazebo reference="right_wrist_roll_link">
     <mu1>0.8</mu1>
@@ -508,48 +508,56 @@
       <topic>/sim/arms/left_shoulder_pitch</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.2617993877991494</initial_position>
     </plugin>
     <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
       <joint_name>left_shoulder_roll_joint</joint_name>
       <topic>/sim/arms/left_shoulder_roll</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.4363323129985824</initial_position>
     </plugin>
     <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
       <joint_name>left_elbow_pitch_joint</joint_name>
       <topic>/sim/arms/left_elbow_pitch</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>-0.2617993877991494</initial_position>
     </plugin>
     <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
       <joint_name>left_wrist_roll_joint</joint_name>
       <topic>/sim/arms/left_wrist_roll</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.0</initial_position>
     </plugin>
     <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
       <joint_name>right_shoulder_pitch_joint</joint_name>
       <topic>/sim/arms/right_shoulder_pitch</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>-0.2617993877991494</initial_position>
     </plugin>
     <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
       <joint_name>right_shoulder_roll_joint</joint_name>
       <topic>/sim/arms/right_shoulder_roll</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.4363323129985824</initial_position>
     </plugin>
     <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
       <joint_name>right_elbow_pitch_joint</joint_name>
       <topic>/sim/arms/right_elbow_pitch</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>-0.2617993877991494</initial_position>
     </plugin>
     <plugin filename="libignition-gazebo-joint-position-controller-system.so" name="ignition::gazebo::systems::JointPositionController">
       <joint_name>right_wrist_roll_joint</joint_name>
       <topic>/sim/arms/right_wrist_roll</topic>
       <use_velocity_commands>true</use_velocity_commands>
       <cmd_max>0.85</cmd_max>
+      <initial_position>0.0</initial_position>
     </plugin>
     <plugin filename="libignition-gazebo-pose-publisher-system.so" name="ignition::gazebo::systems::PosePublisher">
       <publish_model_pose>true</publish_model_pose>
